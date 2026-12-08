@@ -36,7 +36,7 @@ export const LoginDialog = ({
     <Dialog open={open} onClose={closeDialog}>
       <DialogTitle>Select scopes to login with</DialogTitle>
       {scopes.map((scope) => (
-        <Box key={scope} padding={1}>
+        <Box key={scope} sx={{ padding: 1 }}>
           <input
             type="checkbox"
             checked={selectedScopes.some((v) => v === scope)}

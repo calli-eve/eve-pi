@@ -16,7 +16,7 @@ export const PartnerCodeButton = () => {
         title={
           copied
             ? "Copied to clipboard!"
-            : "Click to copy partner code - Use for CCP purchases to support this project"
+            : "Click to copy partner code - Use for EVE Online purchases to support this project"
         }
       >
         <Button

@@ -63,7 +63,7 @@ export const PlanetCard = ({
           />
         ) : null
       }
-      componentsProps={{
+      slotProps={{
         tooltip: {
           sx: {
             bgcolor: 'background.paper',
@@ -77,11 +77,8 @@ export const PlanetCard = ({
       }}
     >
       <StackItem
-        alignItems="flex-start"
-        height="100%"
-        position="relative"
-        minHeight={theme.custom.cardMinHeight}
         style={{ visibility: planetDetails.visibility }}
+        sx={{ alignItems: "flex-start", height: "100%", position: "relative", minHeight: theme.custom.cardMinHeight }}
       >
         <div style={{ position: 'relative' }}>
           <Image
@@ -118,25 +115,23 @@ export const PlanetCard = ({
         )}
         <div style={{ position: "absolute", top: 5, left: 10 }}>
           <Typography
-            fontSize={theme.custom.smallText}
             color={(planetDetails.hasLargeExtractorDifference || hasLowExtractionRate) ? 'error' : 'inherit'}
+            sx={{ fontSize: theme.custom.smallText }}
           >
             {planet.infoUniverse?.name}
           </Typography>
           {planetDetails.hasLargeExtractorDifference && (
             <Typography
-              fontSize={theme.custom.smallText}
               color="error"
-              sx={{ opacity: 0.7 }}
+              sx={{ fontSize: theme.custom.smallText, opacity: 0.7 }}
             >
               off-balance
             </Typography>
           )}
           {hasLowExtractionRate && (
             <Typography
-              fontSize={theme.custom.smallText}
               color="error"
-              sx={{ opacity: 0.7 }}
+              sx={{ fontSize: theme.custom.smallText, opacity: 0.7 }}
             >
               low-extraction
             </Typography>
@@ -147,7 +142,7 @@ export const PlanetCard = ({
               <div key={`${e}-${idx}-${character.character.characterId}`}>
                 <Typography
                   color={timeColor(e.expiry_time, colors)}
-                  fontSize={theme.custom.smallText}
+                  sx={{ fontSize: theme.custom.smallText }}
                 >
                   {!planetDetails.expired && e.expiry_time && <Countdown
                       overtime={true}
@@ -165,7 +160,7 @@ export const PlanetCard = ({
                       height={16}
                       style={{ borderRadius: 4 }}
                     />
-                    <Typography fontSize={theme.custom.smallText}>
+                    <Typography sx={{ fontSize: theme.custom.smallText }}>
                       {average.averagePerHour.toFixed(1)}/h
                     </Typography>
                   </div>

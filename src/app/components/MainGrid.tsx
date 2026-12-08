@@ -236,9 +236,7 @@ export const MainGrid = () => {
                   >
                     {(provided: any) => (
                       <Grid
-                        item
-                        xs={12}
-                        sm={compactMode ? 6 : 12}
+                        size={{ xs: 12, sm: compactMode ? 6 : 12 }}
                         ref={provided.innerRef}
                         {...provided.draggableProps}
                         {...provided.dragHandleProps}

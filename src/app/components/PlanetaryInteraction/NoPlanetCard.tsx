@@ -13,16 +13,22 @@ export const NoPlanetCard = () => {
   const theme = useTheme();
   return (
     <StackItem
-      alignItems="flex-start"
-      height="100%"
-      minHeight={theme.custom.cardMinHeight}
+      sx={{
+        alignItems: "flex-start",
+        height: "100%",
+        minHeight: theme.custom.cardMinHeight,
+      }}
     >
       <Box
-        width={theme.custom.cardImageSize}
-        height={theme.custom.cardImageSize}
         style={{ borderRadius: 8, marginRight: 4, backgroundColor: "#101010" }}
+        sx={{
+          width: theme.custom.cardImageSize,
+          height: theme.custom.cardImageSize,
+        }}
       />
-      <Typography fontSize={theme.custom.smallText}>No planet</Typography>
+      <Typography sx={{ fontSize: theme.custom.smallText }}>
+        No planet
+      </Typography>
     </StackItem>
   );
 };

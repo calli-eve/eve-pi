@@ -502,8 +502,8 @@ export const AccountCard = ({ characters, isCollapsed: propIsCollapsed }: { char
                           ref={provided.innerRef}
                           {...provided.draggableProps}
                           direction="row"
-                          alignItems="flex-start"
                           sx={{
+                            alignItems: "flex-start",
                             opacity: snapshot.isDragging ? 0.8 : 1,
                             backgroundColor: snapshot.isDragging ? theme.palette.action.hover : 'transparent',
                             borderRadius: 1,

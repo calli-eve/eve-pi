@@ -11,49 +11,36 @@ const nextConfig = {
     ],
   },
   output: "standalone",
+  // Allow loading the dev server from other machines on the LAN (dev only)
+  allowedDevOrigins: ["10.0.0.56"],
 };
 
-const { withPlausibleProxy } = require('next-plausible')
+const { withSentryConfig } = require("@sentry/nextjs/config");
 
-module.exports = withPlausibleProxy()(nextConfig);
+module.exports = withSentryConfig(nextConfig, {
+  // For all available options, see:
+  // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build/
 
+  org: "avanto-fz",
+  project: "eve-pi",
 
-// Injected content via Sentry wizard below
+  // Only print logs for uploading source maps in CI
+  silent: !process.env.CI,
 
-const { withSentryConfig } = require("@sentry/nextjs");
+  // Upload a larger set of source maps for prettier stack traces (increases build time)
+  widenClientFileUpload: true,
 
-module.exports = withSentryConfig(
-  module.exports,
-  {
-    // For all available options, see:
-    // https://github.com/getsentry/sentry-webpack-plugin#options
+  // Client source maps are uploaded to Sentry and then removed from the build output
+  // (this is the default; it replaces the old `hideSourceMaps` option)
+  sourcemaps: {
+    delete: true,
+  },
 
-    org: "avanto-fz",
-    project: "eve-pi",
+  // Tree-shake Sentry SDK debug logger statements to reduce bundle size
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
+  },
 
-    // Only print logs for uploading source maps in CI
-    silent: !process.env.CI,
-
-    // For all available options, see:
-    // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
-
-    // Upload a larger set of source maps for prettier stack traces (increases build time)
-    widenClientFileUpload: true,
-
-    // Transpiles SDK to be compatible with IE11 (increases bundle size)
-    transpileClientSDK: true,
-
-
-    // Hides source maps from generated client bundles
-    hideSourceMaps: true,
-
-    // Automatically tree-shake Sentry logger statements to reduce bundle size
-    disableLogger: true,
-
-    // Enables automatic instrumentation of Vercel Cron Monitors. (Does not yet work with App Router route handlers.)
-    // See the following for more information:
-    // https://docs.sentry.io/product/crons/
-    // https://vercel.com/docs/cron-jobs
-    automaticVercelMonitors: true,
-  }
-);
+  // Enables automatic instrumentation of Vercel Cron Monitors.
+  automaticVercelMonitors: true,
+});

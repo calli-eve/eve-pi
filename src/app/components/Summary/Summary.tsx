@@ -159,7 +159,7 @@ export const Summary = ({ characters }: { characters: AccessToken[] }) => {
 
 
   return (
-    <StackItem width="100%">
+    <StackItem sx={{ width: "100%" }}>
       <Accordion style={{ width: "100%" }}>
         <AccordionSummary expandIcon={<ExpandMoreIcon />}>
           <h2>Totals</h2>
@@ -174,8 +174,10 @@ export const Summary = ({ characters }: { characters: AccessToken[] }) => {
                 const newDate = DateTime.fromFormat(e.target.value, 'yyyy-MM-dd').startOf('day').toISO();
                 if (newDate) setStartDate(newDate);
               }}
-              InputLabelProps={{
-                shrink: true,
+              slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
               }}
               size="small"
             />
@@ -187,13 +189,15 @@ export const Summary = ({ characters }: { characters: AccessToken[] }) => {
                 const value = Math.min(100, Math.max(0, parseFloat(e.target.value) || 0));
                 setActivityPercentage(value);
               }}
-              InputLabelProps={{
-                shrink: true,
-              }}
-              inputProps={{
-                min: 0,
-                max: 100,
-                step: 1,
+              slotProps={{
+                inputLabel: {
+                  shrink: true,
+                },
+                htmlInput: {
+                  min: 0,
+                  max: 100,
+                  step: 1,
+                },
               }}
               size="small"
               sx={{ width: '100px' }}

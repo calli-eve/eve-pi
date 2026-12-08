@@ -55,12 +55,8 @@ export const CharacterRow = ({ character }: { character: AccessToken }) => {
       </Typography>
       <Tooltip title={character.comment}>
         <Box
-          display="flex"
-          flexDirection="column"
-          maxWidth={120}
           onClick={() => setSelectedCharacter(character)}
-          position="relative"
-          sx={{ cursor: "pointer" }}
+          sx={{ display: "flex", flexDirection: "column", maxWidth: 120, position: "relative", cursor: "pointer" }}
         >
           <IconButton
             size="small"

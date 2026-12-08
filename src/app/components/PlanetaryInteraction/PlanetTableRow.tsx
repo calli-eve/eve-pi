@@ -121,11 +121,11 @@ export const PlanetTableRow = ({
     if (!typeId || !PI_TYPES_MAP[typeId]) {
       return (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
-          <Typography fontSize={theme.custom.smallText} color="text.secondary">
+          <Typography color="text.secondary" sx={{ fontSize: theme.custom.smallText }}>
             No product
           </Typography>
           {amount !== undefined && (
-            <Typography fontSize={theme.custom.smallText} style={{ marginLeft: "5px", flexShrink: 0 }}>
+            <Typography style={{ marginLeft: "5px", flexShrink: 0 }} sx={{ fontSize: theme.custom.smallText }}>
               {amount}
             </Typography>
           )}
@@ -144,7 +144,7 @@ export const PlanetTableRow = ({
             style={{ marginRight: "5px" }}
           />
           {amount !== undefined && (
-            <Typography fontSize={theme.custom.smallText} style={{ marginLeft: "5px", flexShrink: 0 }}>
+            <Typography style={{ marginLeft: "5px", flexShrink: 0 }} sx={{ fontSize: theme.custom.smallText }}>
               {amount}
             </Typography>
           )}
@@ -153,11 +153,11 @@ export const PlanetTableRow = ({
     }
     return (
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
-        <Typography fontSize={theme.custom.smallText}>
+        <Typography sx={{ fontSize: theme.custom.smallText }}>
           {PI_TYPES_MAP[typeId].name}
         </Typography>
         {amount !== undefined && (
-          <Typography fontSize={theme.custom.smallText} style={{ marginLeft: "5px", flexShrink: 0 }}>
+          <Typography style={{ marginLeft: "5px", flexShrink: 0 }} sx={{ fontSize: theme.custom.smallText }}>
             {amount}
           </Typography>
         )}
@@ -213,7 +213,7 @@ export const PlanetTableRow = ({
                     />
                   ) : null
                 }
-                componentsProps={{
+                slotProps={{
                   tooltip: {
                     sx: {
                       bgcolor: 'background.paper',
@@ -228,25 +228,23 @@ export const PlanetTableRow = ({
               >
                 <Stack spacing={0}>
                   <Typography
-                    fontSize={theme.custom.smallText}
                     color={(planetDetails.hasLargeExtractorDifference || hasLowExtractionRate) ? 'error' : 'inherit'}
+                    sx={{ fontSize: theme.custom.smallText }}
                   >
                     {planetInfoUniverse?.name}
                   </Typography>
                   {planetDetails.hasLargeExtractorDifference && (
                     <Typography
-                      fontSize={theme.custom.smallText}
                       color="error"
-                      sx={{ opacity: 0.7 }}
+                      sx={{ fontSize: theme.custom.smallText, opacity: 0.7 }}
                     >
                       off-balance
                     </Typography>
                   )}
                   {hasLowExtractionRate && (
                     <Typography
-                      fontSize={theme.custom.smallText}
                       color="error"
-                      sx={{ opacity: 0.7 }}
+                      sx={{ fontSize: theme.custom.smallText, opacity: 0.7 }}
                     >
                       low-extraction
                     </Typography>
@@ -259,7 +257,7 @@ export const PlanetTableRow = ({
         <TableCell className="clickable-cell">{planet.upgrade_level}</TableCell>
         <TableCell className="clickable-cell">
           <div style={{ display: "flex", flexDirection: "column" }}>
-            {planetDetails.extractors.length === 0 &&<Typography fontSize={theme.custom.smallText}>No extractors</Typography>}
+            {planetDetails.extractors.length === 0 &&<Typography sx={{ fontSize: theme.custom.smallText }}>No extractors</Typography>}
             {planetDetails.extractors.map((e, idx) => {
               return (
                 <div
@@ -268,8 +266,7 @@ export const PlanetTableRow = ({
                 >
                   <Typography
                     color={timeColor(e.expiry_time, colors)}
-                    fontSize={theme.custom.smallText}
-                    paddingRight={1}
+                    sx={{ fontSize: theme.custom.smallText, paddingRight: 1 }}
                   >
                     {e ? (
                       extractionTimeMode ? (
@@ -322,10 +319,9 @@ export const PlanetTableRow = ({
                     <div style={{ display: "flex", alignItems: "center" }}>
                       {renderProductDisplay(i.type_id, i.quantity * i.factoryCount)}
                       {depletionTime && (
-                        <Typography 
-                          fontSize={theme.custom.smallText} 
+                        <Typography  
                           color={depletionTime.hoursUntilDepletion < 24 ? 'error' : depletionTime.hoursUntilDepletion < 48 ? 'warning' : 'success'}
-                          sx={{ ml: 1 }}
+                          sx={{ fontSize: theme.custom.smallText, ml: 1 }}
                         >
                           ({depletionTime.hoursUntilDepletion.toFixed(1)}h)
                         </Typography>
@@ -371,7 +367,7 @@ export const PlanetTableRow = ({
             {planetDetails.localExports.map((exports) => (
               <Typography
                 key={`export-uph-${character.character.characterId}-${planet.planet_id}-${exports.type_id}`}
-                fontSize={theme.custom.smallText}
+                sx={{ fontSize: theme.custom.smallText }}
               >
                 {exports.quantity * exports.factoryCount}
               </Typography>
@@ -403,7 +399,7 @@ export const PlanetTableRow = ({
               return (
                 <Typography
                   key={`export-praisal-${character.character.characterId}-${planet.planet_id}-${e.type_id}`}
-                  fontSize={theme.custom.smallText}
+                  sx={{ fontSize: theme.custom.smallText }}
                 >
                   {displayValue}
                 </Typography>
@@ -482,7 +478,7 @@ export const PlanetTableRow = ({
                 </Table>
               </Box>
             }
-            componentsProps={{
+            slotProps={{
               tooltip: {
                 sx: {
                   bgcolor: 'background.paper',
@@ -496,7 +492,7 @@ export const PlanetTableRow = ({
             }}
           >
             <div style={{ display: "flex", flexDirection: "column" }}>
-              {planetDetails.storageInfo.length === 0 &&<Typography fontSize={theme.custom.smallText}>No storage</Typography>}
+              {planetDetails.storageInfo.length === 0 &&<Typography sx={{ fontSize: theme.custom.smallText }}>No storage</Typography>}
               {planetDetails.storageInfo
                 .map(storage => ({
                   ...storage,
@@ -509,14 +505,14 @@ export const PlanetTableRow = ({
                   
                   return (
                     <div key={`storage-${character.character.characterId}-${planet.planet_id}-${storage.type}-${idx}`} style={{ display: "flex", alignItems: "center" }}>
-                      <Typography fontSize={theme.custom.smallText} style={{ marginRight: "5px" }}>
+                      <Typography style={{ marginRight: "5px" }} sx={{ fontSize: theme.custom.smallText }}>
                         {storage.isLaunchpad ? 'L' : 'S'}
                       </Typography>
-                      <Typography fontSize={theme.custom.smallText} style={{ color }}>
+                      <Typography style={{ color }} sx={{ fontSize: theme.custom.smallText }}>
                         {fillRate.toFixed(1)}%
                       </Typography>
                       {storage.value > 0 && (
-                        <Typography fontSize={theme.custom.smallText} style={{ marginLeft: "5px" }}>
+                        <Typography style={{ marginLeft: "5px" }} sx={{ fontSize: theme.custom.smallText }}>
                           ({Math.round(storage.value / 1000000)}M)
                         </Typography>
                       )}
@@ -595,7 +591,7 @@ export const PlanetTableRow = ({
         fullScreen
         open={planetRenderOpen}
         onClose={handle3DrenderClose}
-        TransitionComponent={Transition}
+        slots={{ transition: Transition }}
       >
         <AppBar sx={{ position: "relative" }}>
           <Toolbar>
@@ -621,7 +617,7 @@ export const PlanetTableRow = ({
         fullScreen
         open={planetConfigOpen}
         onClose={handlePlanetConfigClose}
-        TransitionComponent={Transition}
+        slots={{ transition: Transition }}
       >
         <AppBar sx={{ position: "relative" }}>
           <Toolbar>

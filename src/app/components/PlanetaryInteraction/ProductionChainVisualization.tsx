@@ -278,7 +278,7 @@ export const ProductionChainVisualization: React.FC<ProductionChainVisualization
                   const expiryTime = getExtractorExpiryTime(typeId);
 
                   return (
-                    <Grid item key={typeId} xs={12} sm={6} md={4}>
+                    <Grid key={typeId} size={{ xs: 12, sm: 6, md: 4 }}>
                       <Paper 
                         sx={{ 
                           p: 2, 

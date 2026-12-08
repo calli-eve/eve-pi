@@ -42,7 +42,11 @@ export const loginParameters = (
   EVE_SSO_CLIENT_ID: string,
   EVE_SSO_CALLBACK_URL: string,
 ) => {
-  const state = crypto.randomUUID();
+  // crypto.randomUUID() only exists in secure contexts (HTTPS/localhost), so it breaks
+  // when the app is opened over plain HTTP on the LAN. getRandomValues works everywhere.
+  const state = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
   localStorage.setItem("oauth_state", state);
   return new URLSearchParams({
     response_type: "code",

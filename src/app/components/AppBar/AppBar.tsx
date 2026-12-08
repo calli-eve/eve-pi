@@ -11,13 +11,12 @@ import Typography from "@mui/material/Typography";
 import * as React from "react";
 import { DowloadButton } from "../Backup/DowloadButton";
 import { UploadButton } from "../Backup/UploadButton";
-import { CCPButton } from "../CCP/CCPButton";
+import { CopyrightButton } from "../Copyright/CopyrightButton";
 import { DiscordButton } from "../Discord/DiscordButton";
 import { GitHubButton } from "../Github/GitHubButton";
 import { LoginButton } from "../Login/LoginButton";
 import { PartnerCodeButton } from "../PartnerCode/PartnerCodeButton";
 import { SettingsButton } from "../Settings/SettingsButtons";
-import { BuyMeCoffeeButton } from "../BuyMeCoffee/BuyMeCoffeeButton";
 import {
   Button,
   Dialog,
@@ -120,7 +119,6 @@ function ResponsiveAppBar() {
                 }}
               >
                 <Button
-                  href=""
                   style={{ width: "100%" }}
                   sx={{ color: "white", display: "flex", justifyContent: "flex-start" }}
                 >
@@ -128,13 +126,10 @@ function ResponsiveAppBar() {
                 </Button>
               </MenuItem>
               <MenuItem onClick={handleCloseNavMenu}>
-                <CCPButton />
+                <CopyrightButton />
               </MenuItem>
               <MenuItem onClick={handleCloseNavMenu}>
                 <PartnerCodeButton />
-              </MenuItem>
-              <MenuItem onClick={handleCloseNavMenu}>
-                <BuyMeCoffeeButton />
               </MenuItem>
             </Menu>
           </Box>
@@ -143,7 +138,7 @@ function ResponsiveAppBar() {
             variant="h5"
             noWrap
             component="a"
-            href=""
+            href="/"
             sx={{
               mr: 2,
               display: { xs: "flex", md: "none" },
@@ -175,9 +170,8 @@ function ResponsiveAppBar() {
             <Button onClick={() => setFaqOpen(true)} color="inherit">
               FAQ
             </Button>
-            <CCPButton />
+            <CopyrightButton />
             <PartnerCodeButton />
-            <BuyMeCoffeeButton />
           </Box>
         </Toolbar>
       </Container>
@@ -193,10 +187,9 @@ function ResponsiveAppBar() {
           <DialogContentText>
             <strong>EVE Online Partner Code</strong>
             <br />
-            Consider using my partner code for CCP related purchases to support
+            Consider using my partner code for EVE Online purchases to support
             this project:
             <Button
-              href=""
               style={{ width: "100%" }}
               sx={{ color: "white", display: "block" }}
               onClick={() => {

@@ -38,69 +38,69 @@ const PlanetaryIteractionTable = ({
     );
 
   return (
-    <StackItem width="100%">
+    <StackItem sx={{ width: "100%" }}>
       <TableContainer component={Paper} sx={{ width: '100%' }}>
         <Table size="small" aria-label="a dense table" sx={{ width: '100%' }}>
           <TableHead>
             <TableRow>
               <TableCell width="8%">
-                <Typography fontSize={theme.custom.smallText}>
+                <Typography sx={{ fontSize: theme.custom.smallText }}>
                   Planet
                 </Typography>
               </TableCell>
               <TableCell width="2%">
                 <Tooltip title="Command center upgrade level">
-                  <Typography fontSize={theme.custom.smallText}>CC</Typography>
+                  <Typography sx={{ fontSize: theme.custom.smallText }}>CC</Typography>
                 </Tooltip>
               </TableCell>
               <TableCell width="24%">
                 <Tooltip title="Extractor status and products">
-                  <Typography fontSize={theme.custom.smallText}>
+                  <Typography sx={{ fontSize: theme.custom.smallText }}>
                     Extraction
                   </Typography>
                 </Tooltip>
               </TableCell>
               <TableCell width="20%">
                 <Tooltip title="What factories are producing">
-                  <Typography fontSize={theme.custom.smallText}>
+                  <Typography sx={{ fontSize: theme.custom.smallText }}>
                     Production
                   </Typography>
                 </Tooltip>
               </TableCell>
               <TableCell width="20%">
                 <Tooltip title="What imports factories need from outside">
-                  <Typography fontSize={theme.custom.smallText}>
+                  <Typography sx={{ fontSize: theme.custom.smallText }}>
                     Imports
                   </Typography>
                 </Tooltip>
               </TableCell>
               <TableCell width="20%">
                 <Tooltip title="What exports factories are producing">
-                  <Typography fontSize={theme.custom.smallText}>
+                  <Typography sx={{ fontSize: theme.custom.smallText }}>
                     Exports
                   </Typography>
                 </Tooltip>
               </TableCell>
               <TableCell width="2%">
                 <Tooltip title="Is planet ecluded from totals">
-                  <Typography fontSize={theme.custom.smallText}>Excluded</Typography>
+                  <Typography sx={{ fontSize: theme.custom.smallText }}>Excluded</Typography>
                 </Tooltip>
               </TableCell>
               <TableCell width="2%">
                 <Tooltip title="How many units per hour factories are producing on this planet">
-                  <Typography fontSize={theme.custom.smallText}>uph</Typography>
+                  <Typography sx={{ fontSize: theme.custom.smallText }}>uph</Typography>
                 </Tooltip>
               </TableCell>
               <TableCell width="4%" align="right">
                 <Tooltip title="How many million ISK per month this planet is exporting (Jita sell min)">
-                  <Typography fontSize={theme.custom.smallText}>
+                  <Typography sx={{ fontSize: theme.custom.smallText }}>
                     ISK/M
                   </Typography>
                 </Tooltip>
               </TableCell>
               <TableCell width="10%">
                 <Tooltip title="Storage facility fill rate">
-                  <Typography fontSize={theme.custom.smallText}>
+                  <Typography sx={{ fontSize: theme.custom.smallText }}>
                     Storage%
                   </Typography>
                 </Tooltip>
@@ -139,7 +139,7 @@ const PlanetaryInteractionIconsRow = ({
 }) => {
   return (
     <StackItem>
-      <Stack spacing={2} direction="row" flexWrap="wrap">
+      <Stack spacing={2} direction="row" sx={{ flexWrap: "wrap" }}>
         {character.planets.map((planet) => (
           <PlanetCard
             key={`${character.character.characterId}-${planet.planet_id}`}

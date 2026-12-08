@@ -63,8 +63,10 @@ export const PlanetConfigDialog = ({
                     <div key={`${e}-${idx}`} style={{ display: "flex" }}>
                       <Typography
                         color={timeColor(e.expiry_time, colors)}
-                        fontSize={theme.custom.smallText}
-                        paddingRight={1}
+                        sx={{
+                          fontSize: theme.custom.smallText,
+                          paddingRight: 1,
+                        }}
                       >
                         {e ? (
                           <Countdown
@@ -77,7 +79,7 @@ export const PlanetConfigDialog = ({
                           "STOPPED"
                         )}
                       </Typography>
-                      <Typography fontSize={theme.custom.smallText}>
+                      <Typography sx={{ fontSize: theme.custom.smallText }}>
                         {
                           PI_TYPES_MAP[
                             e.extractor_details?.product_type_id ?? 0
@@ -95,7 +97,7 @@ export const PlanetConfigDialog = ({
                   return (
                     <Typography
                       key={`prod-${planet.planet_id}-${idx}`}
-                      fontSize={theme.custom.smallText}
+                      sx={{ fontSize: theme.custom.smallText }}
                     >
                       {schematic[1].name}
                     </Typography>
@@ -108,7 +110,7 @@ export const PlanetConfigDialog = ({
                 {localImports.map((i) => (
                   <Typography
                     key={`import-${planet.planet_id}-${i.type_id}`}
-                    fontSize={theme.custom.smallText}
+                    sx={{ fontSize: theme.custom.smallText }}
                   >
                     {PI_TYPES_MAP[i.type_id].name}
                   </Typography>
@@ -120,7 +122,7 @@ export const PlanetConfigDialog = ({
                 {localExports.map((exports) => (
                   <Typography
                     key={`export-${planet.planet_id}-${exports.typeId}`}
-                    fontSize={theme.custom.smallText}
+                    sx={{ fontSize: theme.custom.smallText }}
                   >
                     {PI_TYPES_MAP[exports.typeId].name}
                   </Typography>
@@ -132,7 +134,7 @@ export const PlanetConfigDialog = ({
                 {localExports.map((exports) => (
                   <Typography
                     key={`export-uph-${exports.typeId}`}
-                    fontSize={theme.custom.smallText}
+                    sx={{ fontSize: theme.custom.smallText }}
                   >
                     {exports.amount}
                   </Typography>
@@ -165,7 +167,7 @@ export const PlanetConfigDialog = ({
                   return (
                     <Typography
                       key={`export-praisal-${planet.planet_id}-${e.typeId}`}
-                      fontSize={theme.custom.smallText}
+                      sx={{ fontSize: theme.custom.smallText }}
                     >
                       {displayValue}
                     </Typography>
